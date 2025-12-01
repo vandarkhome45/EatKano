@@ -665,4 +665,34 @@ const MODE_NORMAL = 1, MODE_ENDLESS = 2, MODE_PRACTICE = 3;
             }`);
         })
     }
+
+    // Daily Q&A feature
+    const dailyQAQuestions = [
+        { q: 'daily-qa-q1', a: 'daily-qa-a1' },
+        { q: 'daily-qa-q2', a: 'daily-qa-a2' },
+        { q: 'daily-qa-q3', a: 'daily-qa-a3' },
+        { q: 'daily-qa-q4', a: 'daily-qa-a4' },
+        { q: 'daily-qa-q5', a: 'daily-qa-a5' },
+        { q: 'daily-qa-q6', a: 'daily-qa-a6' },
+        { q: 'daily-qa-q7', a: 'daily-qa-a7' }
+    ];
+
+    function getDailyQAIndex() {
+        // Get a different question each day based on the date
+        const today = new Date();
+        const dayOfYear = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / (1000 * 60 * 60 * 24));
+        return dayOfYear % dailyQAQuestions.length;
+    }
+
+    w.showDailyQA = function() {
+        const qaIndex = getDailyQAIndex();
+        const qa = dailyQAQuestions[qaIndex];
+        const content = `<p><strong>${I18N[qa.q]}</strong></p><p>${I18N[qa.a]}</p>`;
+        $('#dailyQAContent').html(content);
+        $('#dailyQAModal').css('display', 'block');
+    }
+
+    w.closeDailyQA = function() {
+        $('#dailyQAModal').css('display', 'none');
+    }
 }) (window);

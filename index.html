@@ -61,6 +61,7 @@
                         </ul>
                     </div>
                     <a class="btn btn-secondary btn-lg" onclick="show_setting()" data-i18n="settings">SETTINGS-I18N</a>
+                    <a class="btn btn-info btn-lg mt-3" onclick="showDailyQA()" data-i18n="daily-qa">DAILY-QA-I18N</a>
                 </div>
             </div>
             <div id="setting" class="container" style="display: none;">
@@ -92,6 +93,13 @@
                 <button type="button" class="btn btn-secondary btn-lg" onclick="show_btn();save_cookie();" data-i18n="ok">OK-I18N</button>
             </div>
         </div>
+    </div>
+</div>
+<div id="dailyQAModal" class="BBOX SHADE" style="display:none;position:fixed;background-color:rgba(0,0,0,0.8);z-index:100;">
+    <div style="padding:5%;margin-top:100px;background-color:rgba(125,181,216,0.9);border-radius:10px;max-width:400px;margin-left:auto;margin-right:auto;">
+        <h3 style="color:#FEF002;margin-bottom:20px;" data-i18n="daily-qa-title">DAILY-QA-TITLE-I18N</h3>
+        <div id="dailyQAContent" style="color:#fff;font-size:1.2em;line-height:1.8em;text-align:left;"></div>
+        <button type="button" class="btn btn-primary btn-lg mt-3" onclick="closeDailyQA()" data-i18n="daily-qa-close">CLOSE-I18N</button>
     </div>
 </div>
 <script src="./static/index.js"></script>
