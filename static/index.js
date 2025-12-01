@@ -680,15 +680,18 @@ const MODE_NORMAL = 1, MODE_ENDLESS = 2, MODE_PRACTICE = 3;
     function getDailyQAIndex() {
         // Get a different question each day based on the date
         const today = new Date();
-        const dayOfYear = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / (1000 * 60 * 60 * 24));
+        const startOfYear = new Date(today.getFullYear(), 0, 1);
+        const dayOfYear = Math.floor((today - startOfYear) / (1000 * 60 * 60 * 24));
         return dayOfYear % dailyQAQuestions.length;
     }
 
     w.showDailyQA = function() {
         const qaIndex = getDailyQAIndex();
         const qa = dailyQAQuestions[qaIndex];
-        const content = `<p><strong>${I18N[qa.q]}</strong></p><p>${I18N[qa.a]}</p>`;
-        $('#dailyQAContent').html(content);
+        // Use text() for safe insertion to prevent XSS
+        $('#dailyQAContent').empty()
+            .append($('<p>').append($('<strong>').text(I18N[qa.q])))
+            .append($('<p>').text(I18N[qa.a]));
         $('#dailyQAModal').css('display', 'block');
     }
 
